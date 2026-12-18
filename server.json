@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/mcp-for-snapchat-ads",
+  "title": "MCP for Snapchat ads (Snapchat Marketing API)",
+  "description": "Snapchat ad accounts in AI agents: reports, campaigns, pause/activate and budgets with confirmation.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/mcp-for-snapchat-ads",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_snapchat_ads"
+    }
+  ]
+}

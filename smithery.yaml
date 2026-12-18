@@ -1,0 +1,37 @@
+# Smithery configuration for MCP for Snapchat ads
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_snapchat_ads
+
+name: mcp-for-snapchat-ads
+displayName: "MCP for Snapchat ads"
+description: >
+  Gerencie as suas contas de anúncio da Snapchat pelo Claude, ChatGPT, Cursor ou pelo seu agente pela Marketing API oficial da Snap, entrando com o login da própria Snapchat (sem senha na mcp.ai). O agente lê campanhas, ad squads e anúncios (com revisão e motivo de recusa), traz impressões, swipes, gasto, visualizações de vídeo, CPM e custo por swipe de qualquer período, pausa ou ativa e muda orçamento. Toda mudança mostra uma prévia e só roda depois da sua confirmação. Um login libera todas as contas de anúncio da sua organização. Hospedado: uma URL, nada para instalar.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/mcp-for-snapchat-ads
+repository: https://github.com/mcp-dir/mcp-for-snapchat-ads
+
+tags:
+  - snapchat-ads
+  - snapchat-marketing-api
+  - advertising
+  - ads-reporting
+  - paid-media
+  - marketing
+  - agency
+  - brazil
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_snapchat_ads
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_snapchat_ads/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
